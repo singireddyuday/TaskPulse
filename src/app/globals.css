@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  @apply bg-ink-50 text-ink-900 antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+.dark body {
+  @apply bg-ink-950 text-ink-100;
+}
+
+/* subtle scrollbars */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { @apply bg-ink-200 dark:bg-ink-800 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-ink-300 dark:bg-ink-700; }
+
+/* gradient accents */
+.bg-aurora {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(58,98,245,.18), transparent 60%),
+    radial-gradient(800px 400px at 90% 0%, rgba(168,85,247,.15), transparent 60%),
+    radial-gradient(600px 300px at 50% 100%, rgba(16,185,129,.12), transparent 60%);
+}
+
+.dark .bg-aurora {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(58,98,245,.25), transparent 60%),
+    radial-gradient(800px 400px at 90% 0%, rgba(168,85,247,.22), transparent 60%),
+    radial-gradient(600px 300px at 50% 100%, rgba(16,185,129,.18), transparent 60%);
+}

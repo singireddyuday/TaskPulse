@@ -1,0 +1,82 @@
+// For local dev we use SQLite (zero-setup). For Render/production, change
+// `provider` to "postgresql" and DATABASE_URL to a Postgres connection string.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(cuid())
+  email         String   @unique
+  name          String?
+  passwordHash  String
+  image         String?
+  bio           String?
+  phone         String?
+  location      String?
+  website       String?
+  facebook      String?
+  instagram     String?
+  linkedin      String?
+  twitter       String?
+  github        String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  tasks         Task[]
+  notes         Note[]
+  stickyNotes   StickyNote[]
+}
+
+model Task {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  priority    String   @default("MEDIUM") // LOW | MEDIUM | HIGH
+  category    String   @default("PERSONAL") // STUDY | WORK | PERSONAL | HEALTH | OTHER
+  recurrence  String   @default("NONE")    // NONE | DAILY | WEEKLY
+  completed   Boolean  @default(false)
+  dueDate     DateTime
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  completedAt DateTime?
+
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, dueDate])
+}
+
+model Note {
+  id        String   @id @default(cuid())
+  date      DateTime
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+  @@index([userId, date])
+}
+
+model StickyNote {
+  id        String   @id @default(cuid())
+  content   String
+  color     String   @default("yellow") // yellow | pink | blue | green | violet | orange
+  pinned    Boolean  @default(false)
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, order])
+}
